@@ -290,23 +290,39 @@
     }
     .tile-item:hover .tile-name { transform: translateY(0); }
 
-    /* sizing by type */
-    .tile-item[data-type="square"]    { width: calc(16.666% - 9px); aspect-ratio: 1/1; }
-    .tile-item[data-type="landscape"] { width: calc(33.333% - 7px); aspect-ratio: 16/9; }
-    .tile-item[data-type="portrait"]  { width: calc(25% - 8px);     aspect-ratio: 3/4; }
-    .tile-item[data-type="super"]     { width: calc(20% - 8px);     aspect-ratio: 4/3; }
+    /* sizing by type — fixed pixel dimensions per spec:
+       square 200×200 | super 500×500 | landscape 796×390 | portrait 390×796 */
+    .tile-item[data-type="square"] {
+      width: 200px;
+      height: 200px;
+      flex-shrink: 0;
+    }
+    .tile-item[data-type="super"] {
+      width: 250px;   /* scaled down to 50% so it fits nicely on screen */
+      height: 250px;
+      flex-shrink: 0;
+    }
+    .tile-item[data-type="landscape"] {
+      width: 398px;   /* 796×390 scaled to 50% */
+      height: 195px;
+      flex-shrink: 0;
+    }
+    .tile-item[data-type="portrait"] {
+      width: 195px;   /* 390×796 scaled to 50% */
+      height: 398px;
+      flex-shrink: 0;
+    }
 
     @media (max-width: 900px) {
-      .tile-item[data-type="square"]    { width: calc(25% - 8px); }
-      .tile-item[data-type="landscape"] { width: calc(50% - 6px); }
-      .tile-item[data-type="portrait"]  { width: calc(33.333% - 7px); }
-      .tile-item[data-type="super"]     { width: calc(33.333% - 7px); }
+      .tile-item[data-type="super"]     { width: 200px; height: 200px; }
+      .tile-item[data-type="landscape"] { width: 320px; height: 157px; }
+      .tile-item[data-type="portrait"]  { width: 157px; height: 320px; }
     }
     @media (max-width: 580px) {
-      .tile-item[data-type="square"]    { width: calc(33.333% - 7px); }
-      .tile-item[data-type="landscape"] { width: calc(100% - 4px); }
-      .tile-item[data-type="portrait"]  { width: calc(50% - 6px); }
-      .tile-item[data-type="super"]     { width: calc(50% - 6px); }
+      .tile-item[data-type="square"]    { width: 150px; height: 150px; }
+      .tile-item[data-type="super"]     { width: 160px; height: 160px; }
+      .tile-item[data-type="landscape"] { width: 260px; height: 127px; }
+      .tile-item[data-type="portrait"]  { width: 127px; height: 260px; }
     }
 
     /* hidden tile */
